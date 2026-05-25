@@ -1,1 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Estadístico - Control Público Reconquista</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://res.cloudinary.com/dthg9wo6r/image/upload/v1763866260/logoagc_jkb5my.jpg" type="image/jpeg">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        .chart-container { position: relative; height: 300px; width: 100%; }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-12">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white border-b-4 border-blue-600 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-8 md:flex md:items-center md:justify-between">
+            <div class="flex items-center space-x-4">
+                <img src="https://res.cloudinary.com/dthg9wo6r/image/upload/v1763864223/Boton-Control-Publico-768x772_xvw7h5.png" alt="Logo Secretaría de Control Público" class="w-16 h-16 rounded-full border-2 border-slate-700 shadow-lg bg-white">
+                <div>
+                    <h2 class="text-xs sm:text-sm uppercase tracking-wider text-blue-400 font-bold">Municipalidad de Reconquista</h2>
+                    <h1 class="text-xl sm:text-2xl font-bold leading-tight">Dashboard de Análisis Vial (Expte. 337/26)</h1>
+                    <p class="text-slate-400 text-sm">Secretaría de Control Público | Lic. Nicolás Sandrigo</p>
+                </div>
+            </div>
+            
+            <!-- Controles de Filtro -->
+            <div class="mt-6 md:mt-0 bg-slate-800 p-3 rounded-lg border border-slate-700 flex items-center">
+                <label for="yearSelect" class="text-sm font-semibold mr-3 text-slate-300">Resumen Anual:</label>
+                <select id="yearSelect" class="bg-slate-900 text-white border border-slate-600 text-sm rounded-md focus:ring-blue-500 focus:border-blue-500 block p-2 outline-none cursor-pointer" onchange="updateSummaryCards()">
+                    <option value="all">Histórico Acumulado</option>
+                    <option value="2026">2026 (a Mayo)</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 mt-8 space-y-8">
+
+        <!-- KPI Cards (Dynamic) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="kpi-container">
+            <!-- Estas tarjetas se llenan con JavaScript -->
+        </div>
+
+        <!-- SECCIÓN 1: Siniestralidad vs Severidad -->
+        <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4">
+                <h3 class="text-lg font-bold text-slate-800">1. Siniestralidad vs. Severidad (2017-2026)</h3>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 p-6 gap-6 items-center">
+                <div class="lg:col-span-2 chart-container">
+                    <canvas id="siniestrosChart"></canvas>
+                </div>
+                <div class="bg-blue-50 border-l-4 border-blue-600 p-5 rounded-r-lg text-sm">
+                    <h4 class="font-bold text-blue-900 mb-2 text-base">La Paradoja del Registro</h4>
+                    <p class="mb-3 text-slate-700 text-justify">La gráfica muestra cómo la <strong>frecuencia general de siniestros</strong> (barras azules) parece aumentar, pero esto obedece exclusivamente a una mejora metodológica en la toma de datos (se registran colisiones menores de chapa y pintura que antes se ignoraban).</p>
+                    <p class="mb-3 text-slate-700 text-justify">El verdadero indicador de éxito de la política pública es la <strong>curva de víctimas fatales</strong> (línea roja). Gracias al sostenimiento del valor disuasorio de la UF, las muertes cayeron de un pico de 15 (2018) a un mínimo histórico de 2 (2025/26).</p>
+                    <div class="bg-blue-900 text-white p-2 rounded text-xs text-center font-semibold">
+                        Impacto: Reducir la UF debilita esta curva descendente de mortalidad.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: Control Ciudadano -->
+        <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4">
+                <h3 class="text-lg font-bold text-slate-800">2. Operatividad de Control y Cumplimiento Ciudadano</h3>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 p-6 gap-6 items-center">
+                <div class="bg-emerald-50 border-l-4 border-emerald-600 p-5 rounded-r-lg text-sm lg:order-1 order-2">
+                    <h4 class="font-bold text-emerald-900 mb-2 text-base">¿Afán Recaudatorio o Control Quirúrgico?</h4>
+                    <p class="mb-3 text-slate-700 text-justify">Este análisis desmonta el mito de la cacería de infractores. Al cruzar los más de 76.000 vehículos controlados desde 2023 con la cantidad de secuestros efectivos, el resultado es contundente.</p>
+                    <p class="mb-3 text-slate-700 text-justify">El <strong>93,29%</strong> de los vecinos controlados (área verde) circula en absoluto cumplimiento de la ley. La sanción económica recae de manera quirúrgica exclusivamente sobre un <strong>6,71%</strong> (área roja) que comete faltas graves recurrentes.</p>
+                    <div class="bg-emerald-800 text-white p-2 rounded text-xs text-center font-semibold">
+                        Impacto: Abaratar la UF es legislar para un mínimo del 6%, desvalorizando el esfuerzo del 93% que cumple.
+                    </div>
+                </div>
+                <div class="lg:col-span-2 chart-container lg:order-2 order-1">
+                    <canvas id="controlChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: Corralón y Elasticidad -->
+        <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-slate-50 border-b border-slate-200 px-6 py-4">
+                <h3 class="text-lg font-bold text-slate-800">3. Retenciones, Liberaciones y Elasticidad Contravencional</h3>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 p-6 gap-6 items-center">
+                <div class="lg:col-span-2 chart-container">
+                    <canvas id="corralonChart"></canvas>
+                </div>
+                <div class="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-lg text-sm">
+                    <h4 class="font-bold text-amber-900 mb-2 text-base">La Falacia de la Multa "Impagable"</h4>
+                    <p class="mb-3 text-slate-700 text-justify">A pesar del contexto macroeconómico, la tasa de liberación de vehículos (línea amarilla) nunca colapsó; por el contrario, subió del 53% en 2023 a más del <strong>70% en 2026</strong>.</p>
+                    <p class="mb-3 text-slate-700 text-justify">Esto prueba la <em>elasticidad contravencional</em>: el infractor hace el esfuerzo de pagar y ponerse en regla para no perder su bien.</p>
+                    <div class="bg-amber-700 text-white p-2 rounded text-xs text-center font-semibold">
+                        Riesgo: Si la multa baja al 50%, costará menos abandonar la moto y comprar otra informal. El corralón colapsará.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-sm mt-8">
+        <p><strong>Municipalidad de Reconquista</strong> | Secretaría de Control Público</p>
+        <p class="text-xs mt-1 opacity-70">Dashboard Estadístico Generado para Análisis Legislativo - Expte 337/2026</p>
+    </footer>
+
+    <!-- Scripts de Datos y Gráficos -->
+    <script>
+        // --- 1. DATOS ---
+        const siniestrosData = {
+            labels: ['2017', '2018', '2019', '2020*', '2021', '2022', '2023', '2024', '2025', '2026(M)'],
+            frecuencia: [343, 375, 313, 275, 510, 648, 571, 669, 772, 352],
+            fatalidades: [14, 15, 12, 4, 12, 10, 6, 3, 2, 2]
+        };
+
+        const operativosData = {
+            '2023': { controlados: 20153, retenidos: 1377, regla: 93.17, retenidoPct: 6.83 },
+            '2024': { controlados: 21309, retenidos: 1252, regla: 94.12, retenidoPct: 5.88 },
+            '2025': { controlados: 24817, retenidos: 1982, regla: 92.01, retenidoPct: 7.99 },
+            '2026': { controlados: 10102, retenidos: 516, regla: 94.89, retenidoPct: 5.11 },
+            'all':  { controlados: 76381, retenidos: 5127, regla: 93.29, retenidoPct: 6.71 }
+        };
+
+        const corralonData = {
+            labels: ['2023', '2024', '2025', '2026(M)'],
+            retenidos: [1377, 1252, 1982, 516],
+            liberados: [739, 932, 1347, 363],
+            recupero: [53.67, 74.44, 67.96, 70.35]
+        };
+
+        const corralonResumen = {
+            '2023': { recupero: 53.67, liberados: 739 },
+            '2024': { recupero: 74.44, liberados: 932 },
+            '2025': { recupero: 67.96, liberados: 1347 },
+            '2026': { recupero: 70.35, liberados: 363 },
+            'all':  { recupero: 65.95, liberados: 3381 }
+        }
+
+        // Configuración Global de Chart.js
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#475569';
+
+        // --- 2. INICIALIZAR GRÁFICOS ---
+        
+        // Gráfico 1: Siniestros (Combo Chart)
+        const ctxSiniestros = document.getElementById('siniestrosChart').getContext('2d');
+        new Chart(ctxSiniestros, {
+            type: 'bar',
+            data: {
+                labels: siniestrosData.labels,
+                datasets: [
+                    {
+                        label: 'Total Siniestros (Izquierda)',
+                        data: siniestrosData.frecuencia,
+                        backgroundColor: 'rgba(59, 130, 246, 0.6)', // Blue
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 1,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Víctimas Fatales (Derecha)',
+                        data: siniestrosData.fatalidades,
+                        type: 'line',
+                        borderColor: '#dc2626', // Red
+                        backgroundColor: '#dc2626',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#dc2626',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        tension: 0.3,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        titleFont: { size: 14 },
+                        padding: 12
+                    }
+                },
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'Total de Siniestros' },
+                        grid: { color: '#e2e8f0' }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: { display: true, text: 'Víctimas Fatales' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        // Gráfico 2: Control Ciudadano (Stacked Bar 100%)
+        const ctxControl = document.getElementById('controlChart').getContext('2d');
+        new Chart(ctxControl, {
+            type: 'bar',
+            data: {
+                labels: ['2023', '2024', '2025', '2026(M)'],
+                datasets: [
+                    {
+                        label: '% Ciudadanos en Regla',
+                        data: [93.17, 94.12, 92.01, 94.89],
+                        backgroundColor: '#10b981', // Emerald
+                    },
+                    {
+                        label: '% Retenidos (Falta Grave)',
+                        data: [6.83, 5.88, 7.99, 5.11],
+                        backgroundColor: '#ef4444', // Red
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { stacked: true },
+                    y: { 
+                        stacked: true, 
+                        max: 100,
+                        title: { display: true, text: 'Porcentaje (%)' }
+                    }
+                }
+            }
+        });
+
+        // Gráfico 3: Corralón (Grouped Bar + Line)
+        const ctxCorralon = document.getElementById('corralonChart').getContext('2d');
+        new Chart(ctxCorralon, {
+            type: 'bar',
+            data: {
+                labels: corralonData.labels,
+                datasets: [
+                    {
+                        label: 'Vehículos Retenidos',
+                        data: corralonData.retenidos,
+                        backgroundColor: '#94a3b8', // Slate
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Vehículos Liberados',
+                        data: corralonData.liberados,
+                        backgroundColor: '#3b82f6', // Blue
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Tasa de Recupero (%)',
+                        data: corralonData.recupero,
+                        type: 'line',
+                        borderColor: '#f59e0b', // Amber
+                        backgroundColor: '#f59e0b',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#f59e0b',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        tension: 0.1,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                scales: {
+                    y: {
+                        type: 'linear', display: true, position: 'left',
+                        title: { display: true, text: 'Cantidad de Vehículos' }
+                    },
+                    y1: {
+                        type: 'linear', display: true, position: 'right',
+                        max: 100, min: 0,
+                        title: { display: true, text: 'Tasa de Recupero (%)' },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+
+        // --- 3. LÓGICA DEL FILTRO Y KPI CARDS ---
+        function updateSummaryCards() {
+            const year = document.getElementById('yearSelect').value;
+            const opData = operativosData[year];
+            const corrData = corralonResumen[year];
+            const kpiContainer = document.getElementById('kpi-container');
+
+            let yearLabel = year === 'all' ? '2023-2026' : year;
+            if(year === '2026') yearLabel = '2026 (a Mayo)';
+
+            // Mínimo de muertes (fijo histórico o dinámico)
+            let muertesStr = year === 'all' ? '15 ➔ 2' : (siniestrosData.fatalidades[siniestrosData.labels.findIndex(l => l.includes(year))] || '2');
+            let muertesLabel = year === 'all' ? 'Descenso de Fatalidades (2018 vs Hoy)' : 'Víctimas Fatales Registradas';
+
+            kpiContainer.innerHTML = `
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm border-t-4 border-t-slate-800">
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Vehículos Controlados</p>
+                    <div class="mt-2 flex items-baseline">
+                        <span class="text-3xl font-extrabold text-slate-900">${opData.controlados.toLocaleString('es-AR')}</span>
+                        <span class="ml-2 text-sm text-slate-500">en ${yearLabel}</span>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm border-t-4 border-t-emerald-500">
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Ciudadanos en Regla</p>
+                    <div class="mt-2 flex items-baseline">
+                        <span class="text-3xl font-extrabold text-emerald-600">${opData.regla}%</span>
+                        <span class="ml-2 text-sm text-slate-500">del flujo vehicular</span>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm border-t-4 border-t-amber-500">
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Tasa de Recupero</p>
+                    <div class="mt-2 flex items-baseline">
+                        <span class="text-3xl font-extrabold text-amber-500">${corrData.recupero}%</span>
+                        <span class="ml-2 text-sm text-slate-500">(${corrData.liberados} unidades)</span>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm border-t-4 border-t-red-500">
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">${muertesLabel}</p>
+                    <div class="mt-2 flex items-baseline">
+                        <span class="text-3xl font-extrabold text-red-600">${muertesStr}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Cargar tarjetas iniciales
+        updateSummaryCards();
+    </script>
+</body>
+</html>
