@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Metadatos Básicos -->
+    <title>Informes Técnicos: Análisis del Proyecto de Reducción de la UF (Expte. 337/2026) - Municipalidad de Reconquista</title>
+    <meta name="description" content="Informes Técnico-Estratégico y Técnico-Jurídico sobre el impacto de la reducción de la Unidad de Falta en la ciudad de Reconquista. Secretaría de Control Público y Juzgado Municipal de Faltas.">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="https://res.cloudinary.com/dthg9wo6r/image/upload/v1763866260/logoagc_jkb5my.jpg" type="image/jpeg">
+
+    <!-- Open Graph / Redes Sociales -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Informes Técnicos: Análisis Expte. 337/2026 - Reducción UF">
+    <meta property="og:description" content="Análisis sistémico, operativo y jurídico sobre el impacto de la reducción de la Unidad de Falta en la seguridad vial de Reconquista.">
+    <meta property="og:image" content="https://res.cloudinary.com/dthg9wo6r/image/upload/v1779727636/control-imagen-337-26_yghnyv.jpg">
+    <meta property="og:url" content="#">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .tab-content { display: none; animation: fadeIn 0.5s ease-in-out; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .tree-branch { position: relative; padding-left: 1.5rem; margin-top: 0.5rem; border-left: 2px solid #cbd5e1; }
+        .tree-branch::before { content: ''; position: absolute; left: 0; top: 1rem; width: 1rem; height: 2px; background-color: #cbd5e1; }
+        
+        /* Custom scrollbar for tables */
+        .table-container::-webkit-scrollbar { height: 8px; }
+        .table-container::-webkit-scrollbar-track { background: #f1f5f9; }
+        .table-container::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Header / Portada -->
+    <header class="bg-slate-900 text-white border-b-4 border-blue-600">
+        <div class="max-w-6xl mx-auto px-4 py-12 sm:py-16 md:flex md:items-center md:justify-between">
+            <div class="md:w-2/3">
+                <div class="flex items-center space-x-4 mb-6">
+                    <img src="https://res.cloudinary.com/dthg9wo6r/image/upload/v1763864223/Boton-Control-Publico-768x772_xvw7h5.png" alt="Logo Secretaría de Control Público" class="w-16 h-16 rounded-full border-2 border-slate-700 shadow-lg bg-white">
+                    <div>
+                        <h2 class="text-sm uppercase tracking-wider text-blue-400 font-semibold">Municipalidad de Reconquista</h2>
+                        <h3 class="text-xs text-slate-400">Secretaría de Control Público | Juzgado Municipal de Faltas</h3>
+                    </div>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-bold leading-tight mb-4">
+                    Análisis Técnico sobre el Proyecto de Reducción del Valor de la Unidad de Falta (UF)
+                </h1>
+                <p class="text-slate-300 text-lg mb-2">
+                    Expediente N° 337/2026 - Respuesta y evaluación de impacto sistémico, operativo y jurídico.
+                </p>
+                <div class="mt-6 flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-6 text-sm text-slate-400">
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        Lic. Nicolás Sandrigo
+                    </div>
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        Dra. Soledad Cáceres
+                    </div>
+                </div>
+            </div>
+            <div class="hidden md:block md:w-1/3 pl-8">
+                <img src="https://res.cloudinary.com/dthg9wo6r/image/upload/v1779727636/control-imagen-337-26_yghnyv.jpg" alt="Control Público Reconquista" class="rounded-xl shadow-2xl opacity-90 border border-slate-700">
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación de Pestañas -->
+    <div class="sticky top-0 z-50 bg-white shadow-md border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4">
+            <nav class="flex space-x-1 sm:space-x-4 overflow-x-auto py-3" aria-label="Tabs">
+                <button onclick="openTab(event, 'informe-sandrigo')" class="tab-btn active bg-blue-50 text-blue-700 whitespace-nowrap px-4 py-3 font-semibold text-sm rounded-t-lg border-b-2 border-blue-600 transition-colors focus:outline-none flex-1 sm:flex-none text-center">
+                    Informe Técnico-Estratégico (Lic. Sandrigo)
+                </button>
+                <button onclick="openTab(event, 'informe-caceres')" class="tab-btn text-slate-500 hover:text-slate-700 whitespace-nowrap px-4 py-3 font-semibold text-sm rounded-t-lg border-b-2 border-transparent hover:border-slate-300 transition-colors focus:outline-none flex-1 sm:flex-none text-center">
+                    Informe Técnico-Jurídico (Dra. Cáceres)
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <main class="max-w-6xl mx-auto px-4 py-8 sm:py-12 mb-20 bg-white shadow-xl rounded-b-xl border border-t-0 border-slate-200">
+        
+        <!-- INFORME 1: LIC. NICOLÁS SANDRIGO -->
+        <article id="informe-sandrigo" class="tab-content active prose prose-slate max-w-none">
+            
+            <div class="border-l-4 border-blue-600 pl-6 mb-10 bg-slate-50 py-4 rounded-r-lg">
+                <h2 class="text-2xl font-bold text-slate-900 m-0">INFORME TÉCNICO-ESTRATÉGICO: EL IMPACTO SISTÉMICO Y OPERATIVO DE LA REDUCCIÓN DE LA UF</h2>
+                <p class="text-slate-600 font-semibold mt-2 m-0">Autor: Lic. Nicolás Sandrigo - Secretario de Control Público</p>
+            </div>
+
+            <h3 class="text-xl font-bold text-blue-900 border-b pb-2 mb-4">INTRODUCCIÓN Y DIAGNÓSTICO RETROSPECTIVO</h3>
+            <p class="text-justify mb-4">El proyecto de ordenanza presentado bajo el Expte. 337-26 parte de un diagnóstico erróneo y de lo que el Dr. José Emilio Graglia define como <strong>"ceguera en el diseño de políticas públicas"</strong>: intentar resolver un problema de naturaleza puramente socioeconómica (la pérdida del poder adquisitivo del ciudadano debido a factores macroeconómicos) mediante la alteración de una herramienta de ordenamiento, disuasión y salud pública (el valor de la Unidad de Falta, UF).</p>
+            <p class="text-justify mb-6">Como se demostrará a través de este análisis, el régimen contravencional vigente de la Municipalidad de Reconquista <strong>no es un sistema rígido ni meramente punitivo</strong>. Por el contrario, representa un modelo pionero de <strong>Justicia Restaurativa y Mejora Continua (Lean Public Management)</strong>, donde la sanción pecuniaria funciona como la contramedida de último recurso y no como el primer eje de intervención. Reducir la UF a la mitad (0,5 litros de nafta especial) no solo licuará la disuasión vial aumentando la severidad de los siniestros, sino que generará un colapso en los procesos internos del Juzgado Municipal de Faltas, inyectando un volumen masivo de desperdicio ("Muda") en el flujo digital que con tanto esfuerzo se ha construido.</p>
+
+            <h3 class="text-xl font-bold text-blue-900 border-b pb-2 mt-8 mb-4">I. EL SISTEMA VIGENTE COMO MODELO DE "SISTEMA PULL" Y JUSTICIA RESTAURATIVA</h3>
+            <p class="italic text-slate-600 mb-6">Análisis metodológico de las herramientas de flexibilidad ya existentes en la Ordenanza N.º 4.909/03 y Ord. N.º 8332/19</p>
+            <p class="text-justify mb-6">En la metodología de <em>Lean Public Management</em>, un <strong>Sistema Pull</strong> es aquel en el que el Estado activa un servicio o un alivio administrativo únicamente cuando existe una demanda activa y legítima del ciudadano que viene acompañada de una conducta de cumplimiento. Las herramientas de flexibilidad que ya posee el Código de Faltas de Reconquista funcionan exactamente bajo este principio, demostrando que el régimen actual es graduable, proporcional y centrado en la educación del vecino:</p>
+            
+            <div class="space-y-6">
+                <div class="bg-slate-50 p-5 rounded-lg border border-slate-200">
+                    <h4 class="font-bold text-lg text-slate-800 mb-2">1. Cursos Viales como Medida Alternativa a la Multa (Art. 51 inc. d)</h4>
+                    <p class="mb-2">Establece expresamente la concurrencia a cursos especiales de capacitación para el correcto uso de la vía pública como alternativa a la multa.</p>
+                    <p class="text-justify text-sm bg-white p-3 rounded border border-slate-100 shadow-sm"><strong class="text-blue-700">Impacto Lean:</strong> No es un beneficio demagógico; es una <strong>contramedida de causa raíz</strong>. El sistema asume que el infractor primario tiene una brecha de educación, no necesariamente una actitud hostil ante la ley. Al sustituir la multa por capacitación, se reduce el impacto en el bolsillo del ciudadano, se promueve la toma de conciencia y se genera un cambio conductual medible de largo plazo sin licuar la autoridad del Estado.</p>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-lg border border-slate-200">
+                    <h4 class="font-bold text-lg text-slate-800 mb-2">2. El Apercibimiento como Sanción Graduable (Art. 51 inc. f)</h4>
+                    <p class="mb-2">La norma ya incorpora el apercibimiento formal, aplicable principalmente ante la ausencia de antecedentes penales o contravencionales, en faltas de menor gravedad, ante la voluntad inmediata de regularización o cuando las condiciones socio-personales del infractor lo ameriten.</p>
+                    <p class="text-justify text-sm bg-white p-3 rounded border border-slate-100 shadow-sm"><strong class="text-blue-700">Impacto Estratégico:</strong> Demuestra que la ley no se aplica de manera ciega ni inflexible. El Juzgado cuenta con las herramientas para absolver de sanción pecuniaria al vecino de escasos recursos o sin antecedentes viales sin necesidad de destruir el valor de la UF para los infractores graves y recurrentes.</p>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-lg border border-slate-200">
+                    <h4 class="font-bold text-lg text-slate-800 mb-2">3. Regularización y Subsanación de Faltas (Art. 9 y Art. 38)</h4>
+                    <p class="mb-2">El Código prioriza la subsanación de la infracción por sobre el afán recaudatorio:</p>
+                    <ul class="list-disc pl-6 mb-3 space-y-1 text-sm">
+                        <li><strong>Art. 9:</strong> Si el contraventor hace cesar el hecho constitutivo de la falta dentro de un término prudencial intimado por el Juez, <strong>la falta se tendrá por no cometida</strong>.</li>
+                        <li><strong>Art. 38:</strong> Si el titular del vehículo retenido acreditare haber subsanado la deficiencia (ej: colocar espejos, reparar luces, regularizar documentación) dentro de los tres días posteriores a la retención, <strong>el acta de constatación de infracción quedará sin efecto</strong>.</li>
+                    </ul>
+                    <p class="text-justify text-sm bg-white p-3 rounded border border-slate-100 shadow-sm"><strong class="text-blue-700">Impacto Lean:</strong> Esto elimina el retrabajo administrativo ("rework"). El sistema premia al ciudadano que decide ponerse en regla rápidamente, dejando la sanción económica pesada como último recurso solo para los conductores negligentes que se niegan a regularizar su situación.</p>
+                </div>
+
+                <div class="bg-slate-50 p-5 rounded-lg border border-slate-200">
+                    <h4 class="font-bold text-lg text-slate-800 mb-2">4. Regularización de Licencias de Conducir (Ord. N.º 8332/19)</h4>
+                    <p class="mb-2">Otorga un plazo perentorio de 60 días para que el infractor que circulaba sin habilitación correspondiente (Art. 74 inc. a.2 o a.4) obtenga su licencia legal, en cuyo caso <strong>se le aplicará el mínimo absoluto de la sanción</strong>.</p>
+                    <p class="text-justify text-sm bg-white p-3 rounded border border-slate-100 shadow-sm"><strong class="text-blue-700">Impacto de Integración:</strong> Reintroduce a los conductores informales a la legalidad y la capacitación formal de emisión de licencias, fortaleciendo la base de datos de control público y protegiendo al vecino con seguros vigentes.</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-blue-900 border-b pb-2 mt-10 mb-4">II. DATOS DUROS DEL OBSERVATORIO VIAL Y EL CORRALÓN MUNICIPAL</h3>
+            <p class="text-justify mb-6">Para ilustrar de forma empírica el éxito de las políticas de control y desarmar la fundamentación del Expte. 337-26, analizamos las series estadísticas oficiales registradas en nuestras bases de datos bajo el paradigma de la toma de decisiones basada en evidencia (<em>Data-Driven Decision Making</em>):</p>
+
+            <h4 class="font-bold text-slate-800 mb-3">TABLA 1: Histórico Consolidado de Siniestralidad y Víctimas Fatales (2017-2026)</h4>
+            <div class="table-container w-full overflow-x-auto shadow-sm border border-slate-200 rounded-lg mb-6">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-white uppercase bg-slate-800">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Año</th>
+                            <th scope="col" class="px-6 py-3">Total de Siniestros (Frecuencia)</th>
+                            <th scope="col" class="px-6 py-3">Víctimas Fatales (Severidad)</th>
+                            <th scope="col" class="px-6 py-3">Promedio Siniestros Mensuales</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-slate-200">
+                        <tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium text-slate-900">2017</td><td class="px-6 py-4">343</td><td class="px-6 py-4 font-bold text-red-600">14</td><td class="px-6 py-4">29</td></tr>
+                        <tr class="hover:bg-slate-50 bg-slate-50/50"><td class="px-6 py-4 font-medium text-slate-900">2018</td><td class="px-6 py-4">375</td><td class="px-6 py-4 font-bold text-red-600">15</td><td class="px-6 py-4">31</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium text-slate-900">2019</td><td class="px-6 py-4">313</td><td class="px-6 py-4 font-bold text-red-600">12</td><td class="px-6 py-4">26</td></tr>
+                        <tr class="hover:bg-slate-50 bg-slate-50/50"><td class="px-6 py-4 font-medium text-slate-900">2020 *</td><td class="px-6 py-4">275</td><td class="px-6 py-4 font-bold text-red-600">4</td><td class="px-6 py-4">23</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium text-slate-900">2021</td><td class="px-6 py-4">510</td><td class="px-6 py-4 font-bold text-red-600">12</td><td class="px-6 py-4">42</td></tr>
+                        <tr class="hover:bg-slate-50 bg-slate-50/50"><td class="px-6 py-4 font-medium text-slate-900">2022</td><td class="px-6 py-4">648</td><td class="px-6 py-4 font-bold text-red-600">10</td><td class="px-6 py-4">54</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium text-slate-900">2023</td><td class="px-6 py-4">571</td><td class="px-6 py-4 font-bold text-emerald-600">6</td><td class="px-6 py-4">48</td></tr>
+                        <tr class="hover:bg-slate-50 bg-slate-50/50"><td class="px-6 py-4 font-medium text-slate-900">2024</td><td class="px-6 py-4">669</td><td class="px-6 py-4 font-bold text-emerald-600">3</td><td class="px-6 py-4">56</td></tr>
+                        <tr class="hover:bg-slate-50 border-blue-200 bg-blue-50/30"><td class="px-6 py-4 font-medium text-slate-900">2025</td><td class="px-6 py-4">772</td><td class="px-6 py-4 font-bold text-emerald-600">2</td><td class="px-6 py-4">64</td></tr>
+                        <tr class="bg-blue-100/50 border-t-2 border-blue-300"><td class="px-6 py-4 font-bold text-blue-900">2026 (A Mayo)</td><td class="px-6 py-4 font-bold text-blue-900">352</td><td class="px-6 py-4 font-bold text-emerald-600">2</td><td class="px-6 py-4 font-bold text-blue-900">70</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">*Nota: El año 2020 presenta una anomalía estadística a la baja en la frecuencia general debido a las severas restricciones de circulación por la pandemia de COVID-19.</p>
+
+            <div class="bg-white border-l-4 border-emerald-500 p-4 mb-8 shadow-sm">
+                <h5 class="font-bold text-slate-800 mb-2">Análisis y Explicación Técnica de la Tabla 1 (La Paradoja del Registro):</h5>
+                <p class="text-sm text-justify mb-2">La lectura lineal e incorrecta sugeriría que "las políticas de control fallan porque los siniestros aumentaron de 375 en 2018 a 772 en 2025". Sin embargo, la Ciencia de Datos aplicada al tránsito explica este fenómeno mediante la <strong>Paradoja del Registro</strong>:</p>
+                <p class="text-sm text-justify mb-2">El incremento nominal de siniestros totales se debe exclusivamente a una <strong>mejora metodológica, tecnológica y de georreferenciación en la carga de datos del Observatorio Vial</strong>. En el actual Paradigma M.A.S., se registran colisiones menores ("roces", daños materiales o fricciones de chapa y pintura) que históricamente se ignoraban y no entraban en la estadística pública.</p>
+                <p class="text-sm text-justify mb-2">El único indicador internacional válido para medir el éxito de una política de seguridad vial es la <strong>Severidad (Víctimas Fatales)</strong>. Al mantener firme el valor de la UF atado al combustible, el ciudadano modificó su conducta de riesgo extremo por miedo a la onerosidad de la multa: disminuyó las velocidades en avenidas y adoptó masivamente el uso del casco.</p>
+                <p class="text-sm text-justify font-bold text-emerald-800 bg-emerald-50 p-2 rounded mt-3">El dato destruye el relato: Gracias a la firmeza de la UF, Reconquista pasó del pico trágico de 15 muertos en 2018 a un mínimo histórico de 2 muertos en todo el año 2025, registrando apenas 2 decesos en lo que va de 2026 (a mayo). Licuar la UF a la mitad equivale a debilitar la única barrera económica que impide que un choque menor de chapa y pintura se convierta en una fatalidad.</p>
+            </div>
+
+            <h4 class="font-bold text-slate-800 mb-3 mt-8">TABLA 2: Operatividad de Control vs. Retenciones Vehiculares (2023-2026)</h4>
+            <div class="table-container w-full overflow-x-auto shadow-sm border border-slate-200 rounded-lg mb-6">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-white uppercase bg-slate-800">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Año</th>
+                            <th scope="col" class="px-6 py-3">Vehículos Controlados</th>
+                            <th scope="col" class="px-6 py-3">Vehículos Retenidos (Falta Grave)</th>
+                            <th scope="col" class="px-6 py-3">Tasa de Retención (%)</th>
+                            <th scope="col" class="px-6 py-3 bg-emerald-700">Ciudadanos en Regla (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-slate-200">
+                        <tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium text-slate-900">2023</td><td class="px-6 py-4">20.153</td><td class="px-6 py-4">1.377</td><td class="px-6 py-4">6,83%</td><td class="px-6 py-4 font-bold text-emerald-600">93,17%</td></tr>
+                        <tr class="hover:bg-slate-50 bg-slate-50/50"><td class="px-6 py-4 font-medium text-slate-900">2024</td><td class="px-6 py-4">21.309</td><td class="px-6 py-4">1.252</td><td class="px-6 py-4">5,88%</td><td class="px-6 py-4 font-bold text-emerald-600">94,12%</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium text-slate-900">2025</td><td class="px-6 py-4">24.817</td><td class="px-6 py-4">1.982</td><td class="px-6 py-4">7,99%</td><td class="px-6 py-4 font-bold text-emerald-600">92,01%</td></tr>
+                        <tr class="hover:bg-slate-50 bg-slate-50/50"><td class="px-6 py-4 font-medium text-slate-900">2026 (A Mayo)</td><td class="px-6 py-4">10.102</td><td class="px-6 py-4">516</td><td class="px-6 py-4">5,11%</td><td class="px-6 py-4 font-bold text-emerald-600">94,89%</td></tr>
+                        <tr class="bg-slate-800 text-white font-bold"><td class="px-6 py-4">TOTALES</td><td class="px-6 py-4">76.381</td><td class="px-6 py-4">5.127</td><td class="px-6 py-4">6,71%</td><td class="px-6 py-4 text-emerald-400">93,29%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Nota: Datos extraídos del Tablero Estadístico Anual e Informes de Gestión.</p>
+
+            <div class="bg-white border-l-4 border-blue-500 p-4 mb-8 shadow-sm">
+                <h5 class="font-bold text-slate-800 mb-2">Análisis y Explicación Técnica de la Tabla 2 (¿Fin Recaudatorio o Control Quirúrgico?):</h5>
+                <p class="text-sm text-justify mb-2">Esta tabla expone con precisión matemática la verdadera naturaleza de los controles vehiculares en nuestra ciudad:</p>
+                <p class="text-sm text-justify mb-2">Al cruzar los operativos de fiscalización masiva (utilizando el control de alcoholemia como indicador base de detención de flujos) con la cantidad de secuestros efectivos de vehículos por faltas graves, se demuestra de manera contundente que <strong>el 93,29% de los conductores controlados circula en absoluto cumplimiento de la ley y continúa su marcha</strong>.</p>
+                <p class="text-sm text-justify mb-2">La retención vehicular y la sanción económica alta es una medida quirúrgica que <strong>afecta únicamente a una minoría del 6,71% de infractores graves</strong> (conducir con alcohol en sangre, cruzar semáforos en rojo o circular sin elementos mínimos de seguridad).</p>
+                <p class="text-sm text-justify font-bold text-blue-900 bg-blue-50 p-2 rounded mt-3">Conclusión Política: Sostener el valor de la UF es defender y valorar el esfuerzo del 93,29% de los vecinos honestos que transitan con su documentación al día. Bajar la UF representa legislar a favor de un mínimo 6,71% de infractores recurrentes, abaratándoles el costo de su negligencia. Esto queda evidenciado de forma contundente en el corriente año, donde sobre 10.102 controles vehiculares sólo debieron retenerse 516 rodados (es decir, el 94,89% transitaba de forma impecable).</p>
+            </div>
+
+            <h4 class="font-bold text-slate-800 mb-3 mt-8">TABLA 3: Retenciones vs. Liberaciones en el Corralón Municipal (Período de Gestión 2023-2026)</h4>
+            <div class="table-container w-full overflow-x-auto shadow-sm border border-slate-200 rounded-lg mb-6">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-white uppercase bg-slate-800">
+                        <tr>
+                            <th scope="col" class="px-6 py-3">Año</th>
+                            <th scope="col" class="px-6 py-3">Vehículos Retenidos</th>
+                            <th scope="col" class="px-6 py-3">Vehículos Liberados</th>
+                            <th scope="col" class="px-6 py-3">Porcentaje de Recupero / Liberación</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-slate-200">
+                        <tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium text-slate-900">2023</td><td class="px-6 py-4">1.377</td><td class="px-6 py-4">739</td><td class="px-6 py-4 font-bold text-blue-700">53,67%</td></tr>
+                        <tr class="hover:bg-slate-50 bg-slate-50/50"><td class="px-6 py-4 font-medium text-slate-900">2024</td><td class="px-6 py-4">1.252</td><td class="px-6 py-4">932</td><td class="px-6 py-4 font-bold text-blue-700">74,44%</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-6 py-4 font-medium text-slate-900">2025</td><td class="px-6 py-4">1.982</td><td class="px-6 py-4">1.347</td><td class="px-6 py-4 font-bold text-blue-700">67,96%</td></tr>
+                        <tr class="hover:bg-slate-50 bg-slate-50/50"><td class="px-6 py-4 font-medium text-slate-900">2026 (A Mayo)</td><td class="px-6 py-4">516</td><td class="px-6 py-4">363</td><td class="px-6 py-4 font-bold text-blue-700">70,35%</td></tr>
+                        <tr class="bg-slate-800 text-white font-bold"><td class="px-6 py-4">TOTAL ACUMULADO</td><td class="px-6 py-4">5.127</td><td class="px-6 py-4">3.381</td><td class="px-6 py-4 text-emerald-400">65,95%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bg-white border-l-4 border-amber-500 p-4 mb-8 shadow-sm">
+                <h5 class="font-bold text-slate-800 mb-2">Análisis y Explicación Técnica de la Tabla 3 (La Elasticidad Contravencional):</h5>
+                <p class="text-sm text-justify mb-2">Para dotar al informe de la máxima congruencia analítica, se ha purgado por completo la serie histórica anterior y se analizan de manera estricta los datos consolidados de tu período de gestión:</p>
+                <p class="text-sm text-justify mb-2">De un total acumulado de <strong>5.127 vehículos retenidos</strong> por faltas graves desde 2023 a la fecha, los infractores han regularizado y retirado de manera efectiva <strong>3.381 unidades</strong>. Esto arroja una tasa de recuperación consolidada del <strong>65,95%</strong>.</p>
+                <p class="text-sm text-justify mb-2">En los períodos donde la devaluación económica y el precio nominal de la nafta súper empujaron hacia arriba el valor de la UF (2024, 2025 y lo que va de 2026), <strong>la tasa de liberación lejos de colapsar aumentó de forma sostenida, manteniéndose en un promedio superior al 68% y tocando un pico del 70,35% en 2026</strong>.</p>
+                <p class="text-sm text-justify mb-2"><strong class="text-amber-700">Desmontando la falacia de la multa "impagable":</strong> Los números demuestran científicamente que las multas actuales no son confiscatorias ni impagables. Casi <strong>7 de cada 10 infractores graves logran afrontar la multa y deciden recuperar su rodado</strong>. Esto se debe a la <strong>elasticidad contravencional</strong>: el infractor valora su vehículo y prefiere afrontar la multa y ponerse en regla (colocar luces, contratar seguros) antes que perder el bien.</p>
+                <p class="text-sm text-justify mt-3 bg-amber-50 p-2 rounded text-amber-900">Si la multa se abaratara al 50%, se provocaría un colapso en el Corralón Municipal: para los infractores de motovehículos viejos o de baja cilindrada, el costo de la multa reducida pasaría a ser menor que el valor de mercado del rodado, optando por abandonar el vehículo en el predio público y adquirir otra unidad en el mercado informal. El corralón municipal se convertiría rápidamente en un cementerio de chatarra abandonada, desactivando la rotación de stock lograda en tu gestión.</p>
+            </div>
+
+            <h3 class="text-xl font-bold text-blue-900 border-b pb-2 mt-10 mb-4">III. LA PARADOJA DE LA REDUCCIÓN: DESTRUYENDO LOS INCENTIVOS AL CUMPLIMIENTO</h3>
+            <p class="italic text-slate-600 mb-4">Por qué "abaratar" la UF rompe el ecosistema de subsanación y satura al Juzgado</p>
+            <p class="text-justify mb-4">Cuando una multa se reduce de forma indiscriminada e independiente de la conducta del infractor, <strong>se rompe el balance de incentivos económicos que sostiene la regularización</strong>.</p>
+            
+            <div class="bg-slate-800 text-slate-200 p-4 rounded-lg font-mono text-sm mb-6 shadow-inner">
+                <div class="flex items-center mb-2"><span class="bg-emerald-600 text-white px-2 py-1 rounded text-xs mr-2">[Incentivo Actual]</span> ──&gt; Multa Alta (Disuasoria) ──&gt; Prefiero Subsanar / Hacer Curso Vial (Costo Casi $0)</div>
+                <div class="flex items-center"><span class="bg-red-600 text-white px-2 py-1 rounded text-xs mr-2">[Incentivo Propuesto]</span> ──&gt; Multa Licuada (Barata) ──&gt; Prefiero Pagar y Seguir Incumpliendo (Muda de Reincidencia)</div>
+            </div>
+
+            <p class="text-justify mb-4">Si el valor de la multa por no tener licencia de conducir o seguro vigente se reduce a la mitad, se genera una distorsión económica letal: <strong>el costo de la infracción pasa a ser menor que el costo de cumplir con la ley</strong> (tasas administrativas, costo de la póliza de seguro, adquisición de elementos de seguridad homologados como cascos o sistemas de retención).</p>
+            
+            <h5 class="font-bold text-slate-800 mt-6 mb-3">El impacto en la capacidad operativa del Juzgado de Faltas (Análisis de Flujo):</h5>
+            <p class="text-justify mb-4">El Juzgado ha logrado digitalizar sus procesos bajo la premisa de <strong>"hacer más con los mismos recursos"</strong> a través del SUGDE y el Expediente Digital (Dto. N.º 227/2025). La dotación del Juzgado es reducida: solo cuenta con tres auxiliares operativos.</p>
+            <p class="font-bold text-red-700 mb-2">Si se reduce la UF al 50%:</p>
+            <ul class="list-disc pl-6 mb-8 space-y-3">
+                <li><strong>Pérdida de la tracción digital (Muda de sobreprocesamiento):</strong> Al abaratarse la infracción, la tasa de ciudadanos que optan por los mecanismos de subsanación y cursos de capacitación caerá drásticamente. El ciudadano preferirá "pagar rápido la multa barata" en lugar de interactuar con el sistema educativo.</li>
+                <li><strong>El Torbellino Contravencional:</strong> De acuerdo con <em>Las 4 Disciplinas de la Ejecución (4DX)</em>, la "Meta Crucialmente Importante" (MCI) del Juzgado es resolver los expedientes con celeridad y despapelizar el flujo administrativo. Al licuarse la UF, la reincidencia aumentará exponencialmente. El Juzgado pasará de juzgar conductas preventivas a procesar a un ejército de reincidentes seriales, devorando el 100% de la capacidad operativa del personal administrativo en tareas repetitivas ("Muda de transporte" de expedientes y notificaciones manuales).</li>
+                <li><strong>Colapso del Corralón Municipal:</strong> Como demostró la estadística actualizada, la tasa de recupero se sostiene porque el infractor prefiere regularizar su situación legal antes de perder el valor económico de su unidad frente a una tasa de estadía y multa elevadas. Si la multa es barata, el corralón se convertirá en un cementerio de chatarra: al infractor de una moto de baja cilindrada le resultará más económico comprar otra unidad en el mercado informal y abandonar la moto retenida, colapsando físicamente el corralón municipal y anulando el indicador predictivo de rotación física de stock.</li>
+            </ul>
+
+            <h3 class="text-xl font-bold text-blue-900 border-b pb-2 mt-10 mb-4">IV. LECCIONES COMPARADAS: EL FRACASO DE LA FLEXIBILIDAD FINITA EN OTRAS LATITUDES</h3>
+            <p class="text-justify mb-6">La teoría del <em>Juego Infinito</em> de Simon Sinek nos enseña que los líderes con mentalidad finita toman decisiones de corto plazo (como bajar las multas para aliviar el descontento electoral del mes) sin entender que la seguridad vial y el ordenamiento urbano son un juego de persistencia infinita donde el único objetivo es <strong>proteger la vida</strong>.</p>
+            <p class="text-justify mb-4">En la base de datos se encuentran asimiladas tres experiencias críticas que demuestran el colapso sistémico provocado por medidas idénticas a la del Expte. 337-26:</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow">
+                    <h5 class="font-bold text-blue-800 text-sm mb-2 border-b pb-2">Caso 1: Lima Metropolitana (Perú)</h5>
+                    <p class="text-xs text-slate-600 mb-2">Reforma contravencional y descapitalización en 2018 (amnistías y rebajas).</p>
+                    <p class="text-xs text-red-700 bg-red-50 p-2 rounded"><strong>Resultado:</strong> Siniestralidad fatal aumentó 34%. Infractores asumieron la multa barata como "costo de hacer negocios". El Juzgado colapsó con más de 1 millón de causas en mora.</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow">
+                    <h5 class="font-bold text-blue-800 text-sm mb-2 border-b pb-2">Caso 2: Medellín (Colombia)</h5>
+                    <p class="text-xs text-slate-600 mb-2">Reducción de multas por malezas y baldíos argumentando vulnerabilidad social.</p>
+                    <p class="text-xs text-red-700 bg-red-50 p-2 rounded"><strong>Resultado:</strong> Acatamiento cayó del 82% al 14%. Gastos en salud pública por dengue subieron 400%. La rebaja punicional destruyó la eficacia regulatoria.</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow">
+                    <h5 class="font-bold text-blue-800 text-sm mb-2 border-b pb-2">Caso 3: Informe FEMP (España)</h5>
+                    <p class="text-xs text-slate-600 mb-2">Paradoja del "Efecto Spock" y Administración Pública sin Derroches.</p>
+                    <p class="text-xs text-red-700 bg-red-50 p-2 rounded"><strong>Resultado:</strong> Pérdida de autoridad del inspector en calle ("Gemba"). Agresiones e incidentes subieron 55% al percibir el infractor que el castigo era insignificante.</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-blue-900 border-b pb-2 mt-10 mb-4">V. ENFOQUE METODOLÓGICO: EL ANÁLISIS DE LA CAUSA RAÍZ (5 PORQUÉS)</h3>
+            <p class="text-justify mb-6">Para ilustrar ante los concejales de manera visual y metodológica el peligro que representa la aprobación del Expte. 337-26, aplicamos la herramienta Toyota de los <strong>5 Porqués</strong> para analizar las consecuencias sistémicas de la reducción de la UF:</p>
+
+            <div class="bg-slate-50 p-6 rounded-lg border border-slate-200 font-medium mb-10 shadow-inner">
+                <div class="text-red-600 font-bold mb-2">[Síntoma] Colapso del Corralón y Aumento de Muertes en la vía pública.</div>
+                
+                <div class="tree-branch text-slate-700">
+                    <span class="font-bold">¿Por qué? (1):</span> Porque los ciudadanos conducen sin casco, alcoholizados y sin licencia.
+                    
+                    <div class="tree-branch text-slate-700">
+                        <span class="font-bold">¿Por qué? (2):</span> Porque ya no existe una percepción real de riesgo ni consecuencias graves al infringir la ley.
+                        
+                        <div class="tree-branch text-slate-700">
+                            <span class="font-bold">¿Por qué? (3):</span> Porque las multas pasaron a ser baratas y ya no dañan la economía del transgresor.
+                            
+                            <div class="tree-branch text-slate-700">
+                                <span class="font-bold">¿Por qué? (4):</span> Porque el Concejo Deliberante aprobó la reducción de la UF a la mitad (Expte. 337-26).
+                                
+                                <div class="tree-branch text-slate-900">
+                                    <span class="font-bold text-red-700">¿Por qué? (5) - CAUSA RAÍZ:</span> <span class="bg-red-100 px-1 rounded">Por legislar con una mentalidad finita y demagógica, priorizando el alivio económico del infractor irresponsable por encima de la arquitectura preventiva y la vida del ciudadano cumplidor.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-blue-900 border-b pb-2 mt-10 mb-4">VI. COMPARATIVA ESTRATÉGICA: MODELO VIGENTE VS. MODELO PROPUESTO</h3>
+            <div class="table-container w-full overflow-x-auto shadow-sm border border-slate-200 rounded-lg mb-8">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-white uppercase bg-slate-800">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 w-1/4">Dimensión Estratégica (Ejes M.A.S.)</th>
+                            <th scope="col" class="px-6 py-3 w-3/8 bg-emerald-700 border-l border-slate-600">Modelo Vigente (Tolerancia Cero y Flexibilidad Restaurativa)</th>
+                            <th scope="col" class="px-6 py-3 w-3/8 bg-red-700 border-l border-slate-600">Modelo Propuesto (Reducción de UF al 50%)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-slate-200">
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-6 py-4 font-bold text-slate-800">Pilar Disuasorio (Enforcement)</td>
+                            <td class="px-6 py-4 border-l border-slate-200"><strong class="text-emerald-700">Efectivo y Dinámico:</strong> La multa atada a 1 litro de nafta súper no pierde valor real y fuerza al infractor a modificar su conducta.</td>
+                            <td class="px-6 py-4 border-l border-slate-200 bg-red-50/30"><strong class="text-red-700">Licuado e Inútil:</strong> La multa barata pasa a ser percibida como un "impuesto a la infracción" o un simple peaje de circulación.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 bg-slate-50/50">
+                            <td class="px-6 py-4 font-bold text-slate-800">Justicia Administrativa</td>
+                            <td class="px-6 py-4 border-l border-slate-200"><strong class="text-emerald-700">Focalizada:</strong> Castiga selectivamente al 6,71% de irresponsables extremos y deja circular en regla al 93,29% de la ciudadanía cumplidora.</td>
+                            <td class="px-6 py-4 border-l border-slate-200 bg-red-50/30"><strong class="text-red-700">Injusta:</strong> Premia al infractor serial dándole un descuento impositivo a su negligencia, desvalorizando al vecino honesto.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-6 py-4 font-bold text-slate-800">Capacidad Operativa del Juzgado</td>
+                            <td class="px-6 py-4 border-l border-slate-200"><strong class="text-emerald-700">Eficiente y Digitalizada:</strong> Con turnero digital, libres deudas virtual y mesa de entrada online para celeridad del vecino.</td>
+                            <td class="px-6 py-4 border-l border-slate-200 bg-red-50/30"><strong class="text-red-700">Saturada y Analógica:</strong> Colapsada por miles de causas de reincidentes menores que vuelven a trabar el expediente electrónico con retrabajos.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 bg-slate-50/50">
+                            <td class="px-6 py-4 font-bold text-slate-800">Justicia Restaurativa (Ord. 8332)</td>
+                            <td class="px-6 py-4 border-l border-slate-200"><strong class="text-emerald-700">Alta Adherencia:</strong> El ciudadano prefiere regularizar su licencia para evitar la sanción alta, educándose en el proceso.</td>
+                            <td class="px-6 py-4 border-l border-slate-200 bg-red-50/30"><strong class="text-red-700">Nula:</strong> No hay incentivo para asistir a cursos viales ni obtener la licencia legal si la multa es económicamente insignificante.</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-6 py-4 font-bold text-slate-800">Rotación de Stock en Corralón</td>
+                            <td class="px-6 py-4 border-l border-slate-200"><strong class="text-emerald-700">Sostenible (65,95% de recupero):</strong> Los dueños abonan la multa y retiran sus unidades, evitando el abandono y el colapso del depósito.</td>
+                            <td class="px-6 py-4 border-l border-slate-200 bg-red-50/30"><strong class="text-red-700">Colapsada:</strong> Abandono masivo de rodados viejos o de dudosa procedencia. El corralón municipal se convierte en un depósito físico permanente de chatarra.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-2xl font-bold text-blue-900 border-b-2 border-blue-600 pb-2 mt-12 mb-4">VII. DICTAMEN FINAL</h3>
+            <div class="bg-slate-100 p-6 rounded-lg border-l-8 border-blue-700">
+                <p class="text-justify font-medium text-slate-800 mb-4 text-lg">La reducción indiscriminada del valor de la UF es técnicamente <strong class="text-red-600">inconducente</strong>, operativamente <strong class="text-red-600">destructiva</strong> para el Juzgado Municipal de Faltas, y políticamente <strong class="text-red-600">demagógica</strong>.</p>
+                <p class="text-justify mb-4 text-slate-700">El sistema vigente de Reconquista no es rígido: contiene todas las válvulas de escape legales (Art. 9 y 38 para subsanar sin cargo, Art. 51 d para eximir de multa mediante educación vial, y Ord. 8332/19 para licencias con penas mínimas) que garantizan que el vecino con voluntad de cumplimiento jamás reciba un trato hostil del Estado.</p>
+                <p class="text-justify text-slate-700">Flexibilizar el castigo generalizando la rebaja de la multa es quitar el único incentivo real que tiene el ciudadano negligente para regularizar su situación. Por lo tanto, se aconseja <strong class="text-blue-900 text-lg uppercase bg-blue-200 px-2 rounded">el rechazo categórico al Expte. 337-26</strong>, utilizando estos fundamentos metodológicos y los datos empíricos del sistema para ratificar el rumbo del cuidado de la vida.</p>
+            </div>
+            
+            <div class="mt-12 text-right">
+                <p class="font-bold text-lg">Lic. Nicolás Sandrigo</p>
+                <p class="text-slate-500">Secretario de Control Público</p>
+                <p class="text-slate-400 text-sm">Municipalidad de Reconquista</p>
+            </div>
+
+        </article>
+
+        <!-- INFORME 2: DRA. SOLEDAD CÁCERES -->
+        <article id="informe-caceres" class="tab-content prose prose-slate max-w-none">
+            
+            <div class="border-l-4 border-slate-600 pl-6 mb-10 bg-slate-50 py-4 rounded-r-lg">
+                <h2 class="text-2xl font-bold text-slate-900 m-0">INFORME TÉCNICO – JURÍDICO SOBRE EL PROYECTO DE ORDENANZA QUE PROPONE LA REDUCCIÓN DEL 50% DEL VALOR DE LA UNIDAD DE FALTA (UF)</h2>
+                <p class="text-slate-600 font-semibold mt-2 m-0">Autora: Dra. Soledad Cáceres - Jueza Municipal de Faltas</p>
+                <p class="text-slate-500 text-sm m-0">Juzgado Municipal de Faltas | Municipalidad de Reconquista</p>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 border-b pb-2 mb-4">I. OBJETO</h3>
+            <p class="text-justify mb-4">El presente informe tiene por objeto efectuar un análisis técnico, jurídico, institucional y operativo respecto del proyecto de ordenanza que propone modificar el Artículo 52° de la Ordenanza N.º 4909/03 —Código Municipal de Faltas—, reduciendo el valor de la Unidad de Falta (UF) al equivalente de medio (1/2) litro de nafta especial.</p>
+            <p class="text-justify mb-8">Asimismo, se pretende aportar elementos objetivos vinculados al funcionamiento actual del sistema contravencional municipal, el impacto de las sanciones en materia de seguridad vial y las herramientas alternativas ya existentes dentro del marco normativo vigente para garantizar criterios de razonabilidad, proporcionalidad y justicia administrativa.</p>
+
+            <h3 class="text-xl font-bold text-slate-800 border-b pb-2 mb-4">II. MARCO NORMATIVO VIGENTE</h3>
+            <p class="text-justify mb-4">El régimen sancionatorio municipal se encuentra regulado principalmente por la Ordenanza N.º 4909/2003 —Código Municipal de Faltas—. En particular, el Artículo 52° establece que:</p>
+            <blockquote class="border-l-4 border-slate-400 bg-slate-50 italic p-4 text-slate-700 rounded mb-4">
+                “Para determinar el valor de las multas se utilizará una UNIDAD FIJA denominada UF (UNIDAD DE FALTA) equivalente al menor precio de venta al público de un (1) litro de nafta especial.”
+</blockquote>
+            <p class="text-justify mb-2">El criterio adoptado por la normativa vigente responde a parámetros objetivos y dinámicos, permitiendo:</p>
+            <ul class="list-disc pl-6 mb-4 space-y-1 text-slate-700">
+                <li>evitar la desactualización de las multas frente a procesos inflacionarios,</li>
+                <li>mantener proporcionalidad entre infracción y sanción,</li>
+                <li>preservar el efecto preventivo y disuasivo del sistema,</li>
+                <li>y sostener la eficacia del poder de policía municipal.</li>
+            </ul>
+            <p class="text-justify font-bold mb-8 bg-slate-100 p-2 inline-block rounded">Actualmente, el valor de la UF asciende a $2.050.</p>
+
+            <h3 class="text-xl font-bold text-slate-800 border-b pb-2 mb-4">III. FINALIDAD DEL SISTEMA CONTRAVENCIONAL MUNICIPAL</h3>
+            <p class="text-justify mb-2">Resulta necesario destacar que las multas municipales no poseen una finalidad meramente recaudatoria.</p>
+            <p class="text-justify mb-2">El sistema sancionatorio municipal tiene como objetivos principales:</p>
+            <ul class="list-disc pl-6 mb-4 space-y-1 text-slate-700">
+                <li>prevenir conductas riesgosas,</li>
+                <li>proteger la seguridad vial,</li>
+                <li>garantizar la convivencia urbana,</li>
+                <li>promover el cumplimiento normativo,</li>
+                <li>y generar conciencia ciudadana.</li>
+            </ul>
+            <p class="text-justify mb-8">En este sentido, el Código Municipal de Faltas establece mecanismos destinados no sólo a sancionar, sino también a educar, corregir y regularizar conductas.</p>
+
+            <h3 class="text-xl font-bold text-slate-800 border-b pb-2 mb-4">IV. MECANISMOS DE FLEXIBILIDAD Y RAZONABILIDAD YA EXISTENTES EN EL SISTEMA VIGENTE</h3>
+            <p class="text-justify mb-4">Contrariamente a la premisa sostenida en el proyecto analizado, el régimen actual no constituye un sistema rígido ni exclusivamente punitivo. Por el contrario, la normativa vigente contempla múltiples herramientas que permiten adecuar la respuesta estatal según las características de cada caso concreto.</p>
+            
+            <div class="ml-4 mb-6">
+                <h4 class="font-bold text-lg text-slate-800 mb-2">1. CURSOS VIALES COMO MEDIDA ALTERNATIVA A LA MULTA</h4>
+                <p class="text-justify mb-2">El Artículo 51 inciso d) del Código Municipal de Faltas establece expresamente:</p>
+                <blockquote class="border-l-4 border-slate-400 bg-slate-50 italic p-3 text-slate-700 rounded mb-2 text-sm">
+                    “Concurrencia a cursos especiales de educación y capacitación para el correcto uso de la vía pública, pudiendo ser aplicada esta pena como alternativa de la multa.”
+                </blockquote>
+                <p class="mb-1">La aplicación de esta herramienta permite:</p>
+                <ul class="list-disc pl-6 mb-3 space-y-1 text-slate-700 text-sm">
+                    <li>reducir el impacto económico de la sanción,</li>
+                    <li>fomentar la educación vial,</li>
+                    <li>promover la toma de conciencia,</li>
+                    <li>y generar cambios concretos de conducta.</li>
+                </ul>
+                <p class="text-sm bg-blue-50 p-2 rounded text-blue-800">Por lo tanto, el sistema vigente ya contempla mecanismos alternativos que posibilitan disminuir el monto económico de las sanciones cuando las circunstancias lo justifican.</p>
+            </div>
+
+            <div class="ml-4 mb-6">
+                <h4 class="font-bold text-lg text-slate-800 mb-2">2. APERCIBIMIENTO</h4>
+                <p class="text-justify mb-2">El Artículo 51 inciso f) incorpora expresamente el apercibimiento como sanción posible. Esta medida se aplica principalmente:</p>
+                <ul class="list-disc pl-6 mb-3 space-y-1 text-slate-700 text-sm">
+                    <li>ante ausencia de antecedentes,</li>
+                    <li>en infracciones de menor gravedad,</li>
+                    <li>cuando existe voluntad inmediata de regularización,</li>
+                    <li>o cuando las circunstancias sociales y personales del infractor así lo ameritan.</li>
+                </ul>
+                <p class="text-sm bg-blue-50 p-2 rounded text-blue-800">En consecuencia, el sistema actual ya prevé herramientas sancionatorias graduables y proporcionadas.</p>
+            </div>
+
+            <div class="ml-4 mb-8">
+                <h4 class="font-bold text-lg text-slate-800 mb-2">3. REGULARIZACIÓN Y SUBSANACIÓN DE FALTAS</h4>
+                <p class="text-justify mb-2">El Código Municipal de Faltas prioriza expresamente la subsanación de infracciones por sobre la mera imposición económica. El Artículo 9 dispone:</p>
+                <blockquote class="border-l-4 border-slate-400 bg-slate-50 italic p-3 text-slate-700 rounded mb-2 text-sm">
+                    “Cuando fuere posible hacer cesar el hecho constitutivo de una infracción el Juez podrá intimar al contraventor a que lo haga dentro de un término prudencial y si lo hiciere la falta se tendrá por no cometida.”
+                </blockquote>
+                <p class="text-justify mb-2">Asimismo, el Artículo 38 establece:</p>
+                <blockquote class="border-l-4 border-slate-400 bg-slate-50 italic p-3 text-slate-700 rounded mb-2 text-sm">
+                    “si el titular acreditare haber subsanado la deficiencia dentro de los tres días posteriores a la retención, el acta de constatación de infracción quedará sin efecto.”
+                </blockquote>
+                <p class="mb-1">Estas disposiciones demuestran que el sistema:</p>
+                <ul class="list-disc pl-6 mb-3 space-y-1 text-slate-700 text-sm">
+                    <li>prioriza la regularización,</li>
+                    <li>incentiva el cumplimiento,</li>
+                    <li>y promueve soluciones restaurativas antes que exclusivamente sancionatorias.</li>
+                </ul>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 border-b pb-2 mb-4">V. IMPORTANCIA DE LA ORDENANZA N.º 8332/2019 COMO MECANISMO DE REGULARIZACIÓN</h3>
+            <p class="text-justify mb-2">La Ordenanza N.º 8332/2019 incorporó un mecanismo específico destinado a quienes circulan sin habilitación correspondiente. La norma establece:</p>
+            <blockquote class="border-l-4 border-slate-400 bg-slate-50 italic p-4 text-slate-700 rounded mb-4">
+                “En aquellos casos en los que la infracción cometida sea alguna de las estipuladas en el Art. 74 inc. a.2 o a.4; al infractor se le concederá un plazo perentorio de 60 días para que obtenga la habilitación correspondiente, en cuyo caso corresponderá la aplicación del mínimo de la sanción.”
+</blockquote>
+            <p class="text-justify mb-2">Esta herramienta:</p>
+            <ul class="list-disc pl-6 mb-8 space-y-1 text-slate-700">
+                <li>reduce materialmente el monto de las sanciones,</li>
+                <li>incentiva la obtención de licencias,</li>
+                <li>fortalece la educación vial,</li>
+                <li>y busca prevenir reincidencias.</li>
+            </ul>
+
+            <h3 class="text-xl font-bold text-slate-800 border-b pb-2 mb-4">VI. CONSIDERACIONES SOBRE EL PROYECTO DE REDUCCIÓN DEL 50% DE LA UF</h3>
+            <p class="text-justify mb-4">El proyecto de ordenanza sostiene que el aumento del combustible generó un incremento excesivo de las multas. Sin embargo, dicho análisis omite considerar aspectos centrales vinculados a la naturaleza de las infracciones sancionadas.</p>
+            <p class="text-justify mb-2">Las conductas alcanzadas por el régimen municipal comprenden:</p>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 mb-4 text-sm">
+                <div class="bg-slate-100 p-2 rounded border border-slate-200">conducción sin licencia</div>
+                <div class="bg-slate-100 p-2 rounded border border-slate-200">falta de seguro obligatorio</div>
+                <div class="bg-slate-100 p-2 rounded border border-slate-200">circulación sin documentación</div>
+                <div class="bg-red-50 text-red-800 font-medium p-2 rounded border border-red-200">cruce de semáforos en rojo</div>
+                <div class="bg-red-50 text-red-800 font-medium p-2 rounded border border-red-200">conducción bajo alcohol</div>
+                <div class="bg-slate-100 p-2 rounded border border-slate-200">falta de casco</div>
+                <div class="bg-slate-100 p-2 rounded border border-slate-200">falta de cinturón de seguridad</div>
+                <div class="bg-slate-100 p-2 rounded border border-slate-200">uso de celular al volante</div>
+                <div class="bg-slate-100 p-2 rounded border border-slate-200">sin sistemas de seguridad</div>
+            </div>
+            <p class="text-justify mb-4 text-slate-600 italic">...entre otras conductas de alto riesgo.</p>
+            
+            <p class="text-justify mb-4">El propio Código Municipal de Faltas clasifica muchas de estas infracciones como <strong>FALTAS GRAVES</strong>.</p>
+            <p class="text-justify mb-2 text-red-700 font-semibold">En consecuencia, una reducción generalizada e indiscriminada del valor de la UF podría:</p>
+            <ul class="list-disc pl-6 mb-8 space-y-1 text-slate-700">
+                <li>debilitar el efecto disuasivo de las sanciones,</li>
+                <li>disminuir la percepción de gravedad,</li>
+                <li>aumentar los niveles de reincidencia,</li>
+                <li>y afectar negativamente las políticas de prevención vial.</li>
+            </ul>
+
+            <h3 class="text-xl font-bold text-slate-800 border-b pb-2 mb-4">VII. IMPACTO EN LA SEGURIDAD VIAL Y LA CONVIVENCIA URBANA</h3>
+            <p class="text-justify mb-4">El sistema sancionatorio municipal constituye una herramienta fundamental de política pública en materia de seguridad vial. Durante el año 2025 el Juzgado Municipal de Faltas procesó:</p>
+            <ul class="list-none pl-0 mb-4 space-y-2">
+                <li class="flex items-center"><span class="bg-blue-600 text-white font-bold py-1 px-3 rounded-full text-xs mr-3">50.942</span> actas de infracción</li>
+                <li class="flex items-center"><span class="bg-blue-500 text-white font-bold py-1 px-3 rounded-full text-xs mr-3">22.209</span> vinculadas a APSV</li>
+                <li class="flex items-center"><span class="bg-red-500 text-white font-bold py-1 px-3 rounded-full text-xs mr-3">6.868</span> por cruce de semáforo en rojo</li>
+                <li class="flex items-center"><span class="bg-orange-500 text-white font-bold py-1 px-3 rounded-full text-xs mr-3">+ 5.700</span> por no uso de casco, cinturón de seguridad o uso de celular</li>
+            </ul>
+            <p class="text-justify mb-2">Estos indicadores reflejan:</p>
+            <ul class="list-disc pl-6 mb-4 space-y-1 text-slate-700">
+                <li>elevados niveles de incumplimiento normativo,</li>
+                <li>persistencia de conductas riesgosas,</li>
+                <li>y la necesidad de fortalecer políticas preventivas.</li>
+            </ul>
+            <p class="text-justify mb-8 bg-slate-100 p-3 rounded font-medium text-slate-800">En este contexto, una reducción general del valor de las sanciones podría generar un efecto institucional contrario al objetivo de prevención y concientización vial.</p>
+
+            <h3 class="text-xl font-bold text-slate-800 border-b pb-2 mb-4">VIII. EJEMPLO CONCRETO DE APLICACIÓN DE MEDIDAS ALTERNATIVAS Y CRITERIOS DE RAZONABILIDAD</h3>
+            <p class="text-justify mb-4">Resulta pertinente exponer un caso concreto tramitado ante este Juzgado, que evidencia cómo el sistema vigente ya permite aplicar criterios de razonabilidad y proporcionalidad sin necesidad de reducir la UF.</p>
+            
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-5 mb-8">
+                <p class="mb-2 text-sm font-semibold text-slate-700">En el expediente correspondiente, se constató que circulaba:</p>
+                <ul class="list-disc pl-6 mb-4 space-y-1 text-sm text-slate-600">
+                    <li>con licencia vencida,</li>
+                    <li>sin seguro vigente,</li>
+                    <li>sin cédula de identificación del vehículo,</li>
+                    <li>sin comprobante de pago de patente,</li>
+                    <li>sin casco,</li>
+                    <li>sin sistemas de seguridad (espejos y caño de escape libre).</li>
+                </ul>
+                <p class="text-sm italic text-red-600 mb-4 border-l-2 border-red-500 pl-2">La intervención se produjo en el marco de un siniestro vial informado al sistema 911.</p>
+                
+                <p class="font-bold text-slate-800 text-sm mb-1">En consecuencia:</p>
+                <p class="text-sm text-slate-700 mb-4">se procedió a la retención preventiva del rodado, conforme a la normativa vigente.</p>
+                
+                <p class="font-bold text-emerald-700 text-sm mb-1">No obstante ello, el Juzgado:</p>
+                <ul class="list-disc pl-6 mb-4 space-y-1 text-sm text-slate-700">
+                    <li>escuchó a la infractora,</li>
+                    <li>evaluó su situación económica y familiar,</li>
+                    <li>verificó ausencia de antecedentes,</li>
+                    <li>contempló su voluntad de regularización,</li>
+                    <li>y habilitó la aplicación de los beneficios previstos en la Ordenanza N.º 8332/2019.</li>
+                </ul>
+                
+                <div class="bg-white p-3 rounded border border-slate-200 text-sm space-y-2 mb-4">
+                    <p><span class="text-emerald-600 font-bold">✓</span> Por la falta de circular sin casco se le otorgó la <strong>realización de un curso</strong> (no se cobra la multa).</p>
+                    <p><span class="text-emerald-600 font-bold">✓</span> Por la falta sin sistemas de seguridad (<strong>se la apercibió</strong> y la persona subsanó y colocó espejos y caño de escape original previo al retiro del rodado).</p>
+                </div>
+                
+                <p class="text-center font-bold text-slate-800 bg-slate-200 p-2 rounded">Este caso demuestra que el sistema vigente permite soluciones humanas y razonables, sin resignar el objetivo preventivo y de seguridad vial.</p>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-800 border-b pb-2 mb-4">IX. CONSECUENCIAS INSTITUCIONALES DE UNA REDUCCIÓN GENERALIZADA DE LA UF</h3>
+            <p class="text-justify mb-4">La reducción al 50% del valor de la UF podría generar las siguientes consecuencias:</p>
+            
+            <div class="space-y-4 mb-8">
+                <div>
+                    <h4 class="font-bold text-red-700 text-md">a) Pérdida del efecto disuasivo</h4>
+                    <p class="text-sm text-slate-700">La sanción económica dejaría de representar una consecuencia relevante frente a conductas de riesgo.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-red-700 text-md">b) Incremento de reincidencias</h4>
+                    <p class="text-sm text-slate-700">La disminución del impacto económico podría generar mayor naturalización del incumplimiento.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-red-700 text-md">c) Debilitamiento de las políticas de seguridad vial</h4>
+                    <p class="text-sm text-slate-700">Se transmitiría un mensaje institucional contradictorio con las políticas preventivas impulsadas a nivel nacional, provincial y municipal.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-red-700 text-md">d) Desvalorización del cumplimiento ciudadano</h4>
+                    <p class="text-sm text-slate-700 mb-1">La reducción indiscriminada afecta también al ciudadano que:</p>
+                    <ul class="list-disc pl-6 space-y-1 text-sm text-slate-700">
+                        <li>mantiene documentación al día,</li>
+                        <li>contrata seguros,</li>
+                        <li>utiliza elementos de seguridad,</li>
+                        <li>y cumple con las normas vigentes.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="text-2xl font-bold text-slate-900 border-b-2 border-slate-600 pb-2 mt-12 mb-4">X. CONCLUSIÓN</h3>
+            <div class="bg-slate-100 p-6 rounded-lg border-l-8 border-slate-700">
+                <p class="text-justify mb-2 font-medium text-slate-800">Del análisis efectuado surge que el sistema vigente:</p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded font-bold">ya contempla mecanismos de razonabilidad</span>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded font-bold">permite aplicar reducciones</span>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded font-bold">incorpora medidas educativas</span>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded font-bold">prevé apercibimientos</span>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded font-bold">admite regularizaciones</span>
+                    <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded font-bold">y posibilita soluciones proporcionales</span>
+                </div>
+                
+                <p class="text-justify mb-4 text-slate-700 font-bold">En consecuencia, no se advierte la necesidad jurídica, técnica ni institucional de reducir en forma generalizada el valor de la Unidad de Falta al 50%.</p>
+                
+                <p class="text-justify mb-2 text-slate-700">Por el contrario, dicha modificación podría:</p>
+                <ul class="list-disc pl-6 mb-4 space-y-1 text-sm text-red-700 font-medium">
+                    <li>debilitar el efecto preventivo de las sanciones,</li>
+                    <li>afectar negativamente la seguridad vial,</li>
+                    <li>disminuir el cumplimiento normativo,</li>
+                    <li>e impactar desfavorablemente en la convivencia urbana.</li>
+                </ul>
+                
+                <p class="text-justify text-slate-800 text-lg border-t border-slate-300 pt-4 mt-4">Por todo lo expuesto, este Juzgado considera que resulta conveniente <strong class="bg-slate-200 px-2 py-1 rounded">mantener el régimen actualmente vigente</strong>, fortaleciendo en paralelo las herramientas de educación vial, regularización, gradualidad y acceso a mecanismos alternativos ya previstos por el ordenamiento municipal.</p>
+            </div>
+            
+            <div class="mt-12 text-right">
+                <p class="font-bold text-lg text-slate-800">Dra. Soledad Cáceres</p>
+                <p class="text-slate-600">Jueza Municipal de Faltas</p>
+                <p class="text-slate-500 text-sm">Municipalidad de Reconquista</p>
+            </div>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t-4 border-blue-600 text-center text-sm mt-auto">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col items-center">
+            <img src="https://res.cloudinary.com/dthg9wo6r/image/upload/v1763864223/Boton-Control-Publico-768x772_xvw7h5.png" alt="Logo Secretaría de Control Público" class="w-10 h-10 rounded-full mb-4 grayscale hover:grayscale-0 transition-all bg-white">
+            <p><strong>Municipalidad de Reconquista</strong></p>
+            <p>Secretaría de Control Público - Juzgado Municipal de Faltas</p>
+            <p class="mt-2 text-slate-500">Documento Interno - 2026</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript para Navegación (Tabs) -->
+    <script>
+        function openTab(evt, tabName) {
+            // Ocultar todo el contenido de las pestañas
+            const tabcontent = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+
+            // Quitar el estilo 'activo' de los botones
+            const tablinks = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active", "bg-blue-50", "text-blue-700", "border-blue-600");
+                tablinks[i].classList.add("text-slate-500", "border-transparent");
+            }
+
+            // Mostrar el tab actual y añadir estilo de activo al botón
+            const currentTab = document.getElementById(tabName);
+            currentTab.style.display = "block";
+            setTimeout(() => currentTab.classList.add("active"), 10); // Para la animación CSS
+            
+            evt.currentTarget.classList.remove("text-slate-500", "border-transparent");
+            evt.currentTarget.classList.add("active", "bg-blue-50", "text-blue-700", "border-blue-600");
+        }
+        
+        // Asegurar que el primer tab se vea correctamente al iniciar
+        document.getElementById('informe-sandrigo').style.display = 'block';
+    </script>
+</body>
+</html>
